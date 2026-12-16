@@ -1,6 +1,6 @@
 mkdir -p build
-g++ -c src/dos-dir.cpp -o build/DIR.o -std=c++17
-g++ build/DIR.o -o build/dos-dir -std=c++17
+g++ -c src/dos-dir.cpp -o build/DIR.o -std=c++26
+g++ build/DIR.o -o build/dos-dir -std=c++26
 mkdir -p .dump
 objdump -D build/DIR.o > .dump/DIR.cpp-decompiled
 objdump -S build/DIR.o > .dump/DIR.cpp-source

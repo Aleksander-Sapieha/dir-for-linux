@@ -1,4 +1,4 @@
-
+#include <cstdio>
 #include <iostream>
 #include <filesystem>
 #include <vector>
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cctype>
 #include <iomanip>
+#include <print>
 
 namespace fs = std::filesystem;
 
@@ -298,22 +299,21 @@ int main(int argc, char* argv[]) {
                 std::cout << name;
 
                 if (entries[i].is_directory())
-                    std::cout << " <DIR>";
+                    std::print(" <DIR>");
                 else if (entries[i].is_regular_file())
-                    std::cout << " " << fs::file_size(entries[i])
-                              << " bytes";
+                    std::print("{} bytes",fs::file_size(entries[i]));
 
                 std::cout << '\n';
             }
 
             if (opt.pause && (i + 1) % 20 == 0) {
-                std::cout << "Press Enter to continue...";
+                std::print("Press Enter to continue...");
                 std::cin.get();
             }
         }
 
     } catch (const fs::filesystem_error& e) {
-        std::cerr << "DIR: " << e.what() << '\n';
+        std::fprintf(stderr, "DIR: %s\n", e.what());
         return 1;
     }
 
